@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault Check — Password Strength Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="leaf-decor tl" viewBox="0 0 220 220" fill="none">
+  <path d="M10 10 C 60 20, 90 60, 80 110 C 70 160, 30 180, 10 210" stroke="#5F8358" stroke-width="3" opacity="0.5"/>
+  <ellipse cx="45" cy="35" rx="20" ry="11" fill="#8FAE7B" transform="rotate(35 45 35)"/>
+  <ellipse cx="70" cy="65" rx="18" ry="10" fill="#8FAE7B" transform="rotate(55 70 65)"/>
+  <ellipse cx="78" cy="100" rx="17" ry="9" fill="#8FAE7B" transform="rotate(80 78 100)"/>
+  <ellipse cx="65" cy="135" rx="16" ry="9" fill="#8FAE7B" transform="rotate(110 65 135)"/>
+</svg>
+<svg class="leaf-decor br" viewBox="0 0 220 220" fill="none">
+  <path d="M10 10 C 60 20, 90 60, 80 110 C 70 160, 30 180, 10 210" stroke="#5F8358" stroke-width="3" opacity="0.5"/>
+  <ellipse cx="45" cy="35" rx="20" ry="11" fill="#8FAE7B" transform="rotate(35 45 35)"/>
+  <ellipse cx="70" cy="65" rx="18" ry="10" fill="#8FAE7B" transform="rotate(55 70 65)"/>
+  <ellipse cx="78" cy="100" rx="17" ry="9" fill="#8FAE7B" transform="rotate(80 78 100)"/>
+</svg>
+<div class="ring-decor" style="width:140px;height:140px;top:38%;left:1%;"></div>
+<div class="ring-decor" style="width:90px;height:90px;top:42%;left:3.5%;"></div>
+<div class="dot-decor" style="width:8px;height:8px;top:14%;right:12%;"></div>
+<div class="dot-decor" style="width:5px;height:5px;top:20%;right:8%;"></div>
+<div class="dot-decor" style="width:11px;height:11px;top:10%;right:18%;"></div>
+
+<div class="wrap">
+  <div class="eyebrow">Project 1 · Security Basics</div>
+  <h1>Vault Check <span>🔐</span></h1>
+  <p class="sub">Type a password and watch the vault dial turn. Every check — length, case, numbers, symbols — updates live, so you can see exactly what's keeping the door locked.</p>
+
+  <div class="card">
+    <div class="dial-col">
+      <div class="dial-wrap" id="dialWrap">
+        <svg viewBox="0 0 200 200">
+          <circle class="dial-track" cx="100" cy="100" r="90"></circle>
+          <circle class="dial-fill" id="dialFill" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="dial-center">
+          <svg class="lock-icon" viewBox="0 0 54 54">
+            <path class="lock-shackle" d="M17 24 L17 16 A10 10 0 0 1 37 16 L37 24"></path>
+            <rect class="lock-body" x="12" y="24" width="30" height="22" rx="6"></rect>
+          </svg>
+          <div class="score-num" id="scoreNum">0<span style="font-size:15px;">/100</span></div>
+          <div class="score-label" id="scoreLabel">Empty</div>
+        </div>
+      </div>
+      <div class="crack-time">
+        Estimated time to crack
+        <b id="crackTime">—</b>
+      </div>
+    </div>
+
+    <div class="form-col">
+      <label for="pw">Enter a password</label>
+      <div class="input-row">
+        <input type="password" id="pw" placeholder="Start typing…" autocomplete="off" spellcheck="false">
+        <button class="icon-btn" id="toggleVis" title="Show / hide password">
+          <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn" id="generateBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          Generate strong password
+        </button>
+        <button class="btn" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+
+      <div class="strength-tag" id="strengthTag">
+        <span class="dot"></span><span id="strengthText">Enter a password</span>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <li id="chk-len"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>At least 8 characters</li>
+        <li id="chk-upper"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>One uppercase letter</li>
+        <li id="chk-lower"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>One lowercase letter</li>
+        <li id="chk-num"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>One number</li>
+        <li id="chk-sym"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>One symbol</li>
+        <li id="chk-common"><span class="check-mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>Not a common password</li>
+      </ul>
+
+      <div class="hint" id="hint"><b>Tip:</b> <span id="hintText"></span></div>
+    </div>
+  </div>
+
+  <footer>PASSWORD STRENGTH CHECKER — LENGTH · CASE · NUMBERS · SYMBOLS · SECURITY BASICS</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
